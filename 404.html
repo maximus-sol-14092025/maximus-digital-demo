@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · MAXIMUS Digital</title>
+<style>
+:root{
+  --bg:#050816;
+  --c:#32d7ff;
+  --v:#8b5cf6;
+  --t:#f7f9ff;
+  --mu:#aeb9d7;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 50% 22%,rgba(50,215,255,.07),transparent 28%),
+    linear-gradient(180deg,#050816,#080d1d);
+  color:var(--t);
+  font-family:Arial,Segoe UI,sans-serif;
+}
+.error-wrap{
+  min-height:100vh;
+  width:min(1120px,calc(100% - 34px));
+  margin:auto;
+  padding:64px 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.logo{
+  width:min(260px,70vw);
+  height:auto;
+  margin:0 auto 38px;
+  filter:drop-shadow(0 12px 28px rgba(0,0,0,.28));
+}
+.code{
+  color:var(--c);
+  font-size:.78rem;
+  font-weight:1000;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+.code-en{
+  color:#7484ab;
+  font-size:.66rem;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-top:-5px;
+  margin-bottom:18px;
+}
+h1{
+  max-width:1000px;
+  margin:0;
+  font-size:clamp(3.1rem,7vw,6.1rem);
+  line-height:.96;
+  letter-spacing:-.055em;
+}
+.h1-en{
+  max-width:900px;
+  margin:13px auto 0;
+  color:#8e9bbc;
+  font-size:clamp(1.25rem,2.4vw,2rem);
+  font-weight:700;
+  line-height:1.15;
+}
+.msg-es{
+  margin:28px 0 0;
+  color:#dce5fb;
+  font-size:1.08rem;
+  font-weight:700;
+}
+.msg-en{
+  margin:5px 0 25px;
+  color:#8391b2;
+  font-size:.84rem;
+}
+.btn{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:190px;
+  padding:13px 20px 11px;
+  border-radius:13px;
+  background:linear-gradient(90deg,var(--c),var(--v));
+  color:#04101c;
+  text-decoration:none;
+  font-weight:1000;
+  box-shadow:0 14px 32px rgba(0,0,0,.24);
+}
+.btn .en{
+  margin-top:2px;
+  font-size:.68rem;
+  font-weight:850;
+  opacity:.72;
+}
+@media(max-width:620px){
+  .error-wrap{padding:40px 0}
+  .logo{width:min(220px,72vw);margin-bottom:30px}
+  h1{font-size:clamp(2.8rem,14vw,4.6rem)}
+  .h1-en{font-size:1.16rem}
+}
+</style>
+</head>
+<body>
+<main class="error-wrap">
+  <img class="logo" src="/img/logo-maximus.png" alt="MAXIMUS Digital">
+
+  <div class="code">ERROR 404</div>
+  <div class="code-en">PAGE NOT FOUND</div>
+
+  <h1>Esta página no existe.</h1>
+  <div class="h1-en">This page does not exist.</div>
+
+  <p class="msg-es">Vuelve a MAXIMUS Digital.</p>
+  <p class="msg-en">Return to MAXIMUS Digital.</p>
+
+  <a class="btn" href="/">
+    <span>IR AL INICIO</span>
+    <span class="en">GO TO HOME</span>
+  </a>
+</main>
+
+<script>window.addEventListener("load",()=>{try{window.maximusTrack?.("error_404",{path:location.pathname});}catch(_){}});</script>
+<div style="text-align:center;color:#61708f;font:10px Arial;padding:0 0 16px">MAXIMUS Digital · 404 · V1 · 10-09-26 19:09hs · GMT-3</div>
+</body>
+</html>

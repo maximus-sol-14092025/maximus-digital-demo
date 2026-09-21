@@ -1,0 +1,135 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestión Integral VS22 — sistema de gestión empresarial · MAXIMUS Digital</title><style>
+:root{--bg:#050816;--panel:#0d1530;--line:#293d6d;--cyan:#32d7ff;--vio:#8b5cf6;--text:#f7f9ff;--muted:#aeb9d7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#050816,#080d1e);color:var(--text);font-family:Arial,Segoe UI,sans-serif;line-height:1.55}
+a{text-decoration:none;color:inherit}.wrap{width:min(1160px,calc(100% - 28px));margin:auto}.top{padding:9px 0;background:#02040b;border-bottom:1px solid #ffffff12;text-align:center;font-size:.7rem;font-weight:900;letter-spacing:.08em}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;object-fit:contain}.brand small{display:block;color:var(--cyan);font-weight:950;letter-spacing:.1em}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;padding:9px 13px;border-radius:10px;border:1px solid #2f4779;background:#0b1430;font-size:.76rem;font-weight:900}.btn.primary{background:linear-gradient(90deg,var(--cyan),var(--vio));color:#04101c;border:0}
+.hero{padding:46px 0 24px}.ey{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:1000}.hero h1{font-size:clamp(2.2rem,5.4vw,4.9rem);line-height:.98;margin:10px 0 14px;letter-spacing:-.04em}.lead{font-size:1rem;color:#c8d3ef;max-width:900px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.badge{padding:6px 9px;border:1px solid #2d4377;background:#0b1430;border-radius:999px;font-size:.7rem;font-weight:900}
+.sec{padding:28px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{border:1px solid #2b4172;border-radius:16px;background:linear-gradient(145deg,#0d1530,#111933);padding:18px}.card h2,.card h3{margin-top:0}.card p,.card li{color:#c3cee8}.card ul{padding-left:18px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.gallery.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shot{margin:0;border:1px solid #2b4172;border-radius:16px;overflow:hidden;background:#0b1430}.shot button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}.shot figcaption{padding:10px 12px;color:#aeb9d7;font-size:.8rem}
+.gallery.landings .shot img{aspect-ratio:4/3;object-fit:cover}
+.note{margin-top:12px;color:#8fa2c8;font-size:.8rem}.footer{margin-top:30px;padding:22px 0;border-top:1px solid #ffffff10;background:#02040b;color:#9eacc9;font-size:.78rem}
+.lang{display:flex;gap:6px}.lang button{cursor:pointer;border:1px solid #31497d;background:#0b1430;color:#dce7ff;border-radius:9px;padding:7px 9px;font-weight:900}.lang button.active{background:linear-gradient(90deg,var(--cyan),var(--vio));color:#04101c}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9999;padding:24px}.lightbox.show{display:flex}.lightbox img{max-width:95vw;max-height:90vh;object-fit:contain;border-radius:12px;box-shadow:0 25px 80px #000}.lightbox-close{position:absolute;top:18px;right:22px;border:0;background:#fff;color:#111;border-radius:999px;width:38px;height:38px;font-size:22px;cursor:pointer}
+[data-lang-en]{display:none}body.lang-en [data-lang-es]{display:none}body.lang-en [data-lang-en]{display:inline}
+@media(max-width:900px){.gallery.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid,.gallery,.gallery.three{grid-template-columns:1fr}.nav{align-items:flex-start}.actions{justify-content:flex-end}.hero{padding-top:32px}.shot img{aspect-ratio:auto;object-fit:contain}}
+
+.case-smartnav-v23{
+  position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:1600
+}
+.case-smartnav-v23 .rail{
+  display:flex;flex-direction:column;align-items:center;gap:7px;padding:7px 6px;
+  border-radius:22px;border:1px solid rgba(76,106,172,.42);
+  background:rgba(6,12,29,.86);box-shadow:0 16px 42px rgba(0,0,0,.32);
+  backdrop-filter:blur(12px)
+}
+.case-smartnav-v23 .nav-arrow{
+  width:38px;height:30px;border:0;cursor:pointer;color:#bfeaff;
+  background:linear-gradient(145deg,rgba(24,46,83,.92),rgba(40,26,78,.92));
+  clip-path:polygon(18% 0,82% 0,100% 50%,82% 100%,18% 100%,0 50%);
+  display:grid;place-items:center;font-size:16px;font-weight:1000
+}
+.case-smartnav-v23 .brand-btn{
+  width:47px;height:47px;border-radius:50%;border:1px solid rgba(80,216,255,.55);
+  background:#091127;padding:3px;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 0 0 3px rgba(118,74,255,.10),0 12px 28px rgba(0,0,0,.30)
+}
+.case-smartnav-v23 .brand-btn img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.case-smartnav-v23 .menu{
+  display:none;position:absolute;right:60px;top:50%;transform:translateY(-50%);
+  width:245px;padding:10px;border-radius:17px;background:rgba(6,12,29,.98);
+  border:1px solid #304779;box-shadow:0 18px 45px rgba(0,0,0,.38);backdrop-filter:blur(14px)
+}
+.case-smartnav-v23.open .menu{display:block}
+.case-smartnav-v23 .menu small{display:block;color:#7180a5;padding:7px 9px 4px;font-size:.66rem;letter-spacing:.12em;font-weight:900}
+.case-smartnav-v23 .menu a{display:block;padding:9px 10px;border-radius:10px;color:#dce7ff;font-size:.76rem;font-weight:850}
+.case-smartnav-v23 .menu a:hover{background:#111b3d}
+@media(max-width:760px){.case-smartnav-v23{right:8px}.case-smartnav-v23 .menu{right:54px;width:220px}}
+
+</style>
+<style id="maximus-public-demo-style">
+.demo-public-bar{position:relative;z-index:10000;padding:10px 16px;text-align:center;background:#08101f;color:#fff;border-bottom:1px solid #284067;font:800 12px/1.4 Arial,sans-serif;letter-spacing:.02em}
+.demo-public-bar strong{color:#32d7ff}
+.demo-modal-bg{position:fixed;inset:0;z-index:20000;background:rgba(2,6,18,.78);display:none;align-items:center;justify-content:center;padding:18px}
+.demo-modal-bg.show{display:flex}
+.demo-modal{width:min(520px,96vw);background:#0d1730;color:#fff;border:1px solid #38527e;border-radius:20px;padding:24px;box-shadow:0 22px 70px #0009;font-family:Arial,sans-serif}
+.demo-modal h3{margin:0 0 10px;font-size:22px}.demo-modal p{margin:0;color:#cbd6ef;line-height:1.55;font-size:14px}
+.demo-modal button{margin-top:18px;border:0;border-radius:12px;padding:11px 18px;font-weight:900;cursor:pointer;background:#32d7ff;color:#05101f}
+</style>
+
+</head><body>
+<div class="top">MAXIMUS DIGITAL · CASE STUDY · V23 · 14-09-26 23:51 hs · GMT-3</div>
+<header class="wrap"><nav class="nav"><div class="brand"><img src="assets/maximus-redondo.png" alt="MAXIMUS"><div><small>MAXIMUS DIGITAL</small><strong>Humanizando sistemas para crecer</strong></div></div><div class="actions"><a class="btn" href="index.html#casos-detallados"><span data-lang-es>← Volver al portfolio</span><span data-lang-en>← Back to portfolio</span></a><div class="lang"><button id="esBtn" class="active">ES</button><button id="enBtn">EN</button></div></div></nav></header>
+
+<div class="case-smartnav-v23" id="caseSmartNav">
+  <div class="rail">
+    <button class="nav-arrow" id="casePrev" type="button" aria-label="Caso anterior">▲</button>
+    <button class="brand-btn" id="caseMenuBtn" type="button" aria-label="Menú del portfolio">
+      <img src="assets/maximus-redondo.png" alt="MAXIMUS">
+    </button>
+    <button class="nav-arrow" id="caseNext" type="button" aria-label="Caso siguiente">▼</button>
+  </div>
+  <div class="menu">
+    <small><span data-lang-es>NAVEGACIÓN</span><span data-lang-en>NAVIGATION</span></small>
+    <a href="index.html#casos-detallados"><span data-lang-es>Casos detallados</span><span data-lang-en>Detailed cases</span></a>
+    <a href="caso-afiliados.html"><span data-lang-es>Afiliados y ventas</span><span data-lang-en>Affiliates & sales</span></a>
+    <a href="caso-gestion-integral.html"><span data-lang-es>Gestión Integral</span><span data-lang-en>Business management</span></a>
+    <a href="caso-landings-multisector.html"><span data-lang-es>Landing concepts</span><span data-lang-en>Landing concepts</span></a>
+    <a href="caso-cupi.html"><span data-lang-es>CUPI</span><span data-lang-en>CUPI</span></a>
+    <a href="index.html#servicios"><span data-lang-es>Capacidades</span><span data-lang-en>Capabilities</span></a>
+    <a href="index.html"><span data-lang-es>Inicio del portfolio</span><span data-lang-en>Portfolio home</span></a>
+  </div>
+</div>
+
+<main><section class="hero"><div class="wrap"><div class="ey"><span data-lang-es>GESTIÓN · COSTOS · VENTAS · BENEFICIOS</span><span data-lang-en>MANAGEMENT · COSTS · SALES · PROFIT</span></div><h1><span data-lang-es>Gestión Integral VS22 — sistema de gestión empresarial</span><span data-lang-en>VS22 Business Management System</span></h1><p class="lead"><span data-lang-es>Sistema integral para pequeños y medianos emprendimientos que conecta productos, precios, clientes, proveedores, compras, ventas, producción, costos, objetivos y proyecciones dentro de un flujo operativo único.</span><span data-lang-en>Integrated system for small and medium businesses connecting products, pricing, customers, suppliers, purchases, sales, production, costs, goals and projections in one workflow.</span></p><div class="badges"><span class="badge">Dashboard</span><span class="badge">Products</span><span class="badge">Customers</span><span class="badge">Suppliers</span><span class="badge">Sales</span><span class="badge">Costs</span><span class="badge">Projections</span></div></div></section>
+<section class="sec"><div class="wrap grid"><article class="card"><h2><span data-lang-es>Operación conectada</span><span data-lang-en>Connected operations</span></h2><p><span data-lang-es>La información comercial y operativa se concentra en un solo sistema para reducir trabajo repetitivo y mejorar el control.</span><span data-lang-en>Commercial and operational information is centralized in one system to reduce repetitive work and improve control.</span></p><ul><li><span data-lang-es>Productos y precios</span><span data-lang-en>Products and pricing</span></li><li><span data-lang-es>Clientes, ventas y compras</span><span data-lang-en>Customers, sales and purchases</span></li><li><span data-lang-es>Proveedores y costos</span><span data-lang-en>Suppliers and costs</span></li></ul></article><article class="card"><h2><span data-lang-es>Decisiones con datos</span><span data-lang-en>Data-driven decisions</span></h2><p><span data-lang-es>El sistema incorpora resúmenes, gráficos y proyecciones para convertir los datos diarios en objetivos concretos de ingresos, producción y beneficios.</span><span data-lang-en>The system includes summaries, charts and projections to turn daily data into concrete revenue, production and profit goals.</span></p><ul><li><span data-lang-es>Resumen y gráficos</span><span data-lang-en>Summaries and charts</span></li><li><span data-lang-es>Proyección de ganancias</span><span data-lang-en>Profit projections</span></li><li><span data-lang-es>Copias, importación y exportación de datos</span><span data-lang-en>Backups, data import and export</span></li></ul></article></div></section>
+<section class="sec"><div class="wrap"><div class="ey"><span data-lang-es>INTERFAZ REAL DEL PROYECTO</span><span data-lang-en>REAL PROJECT INTERFACE</span></div><h2><span data-lang-es>Capturas seleccionadas, presentadas a escala correcta.</span><span data-lang-en>Selected screenshots presented at the right scale.</span></h2><div class="gallery "><figure class="shot"><button type="button" class="zoom" data-src="assets/casos/gestion-01.png"><img src="assets/casos/gestion-01.png" alt="Presentación general de Gestión Integral VS22." loading="lazy"></button><figcaption><span data-lang-es>Presentación general de Gestión Integral VS22.</span><span data-lang-en>General presentation of VS22 Business Management.</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="assets/casos/gestion-02.png"><img src="assets/casos/gestion-02.png" alt="Panel centralizado con módulos conectados." loading="lazy"></button><figcaption><span data-lang-es>Panel centralizado con módulos conectados.</span><span data-lang-en>Central dashboard with connected modules.</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="assets/casos/gestion-03.png"><img src="assets/casos/gestion-03.png" alt="Módulo de productos, costos y precios." loading="lazy"></button><figcaption><span data-lang-es>Módulo de productos, costos y precios.</span><span data-lang-en>Products, costs and pricing module.</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="assets/casos/gestion-04.png"><img src="assets/casos/gestion-04.png" alt="Módulo de proyección y objetivos." loading="lazy"></button><figcaption><span data-lang-es>Módulo de proyección y objetivos.</span><span data-lang-en>Projection and goals module.</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="assets/casos/gestion-05.png"><img src="assets/casos/gestion-05.png" alt="Compras y proveedores." loading="lazy"></button><figcaption><span data-lang-es>Compras y proveedores.</span><span data-lang-en>Purchases and suppliers.</span></figcaption></figure><figure class="shot"><button type="button" class="zoom" data-src="assets/casos/gestion-06.png"><img src="assets/casos/gestion-06.png" alt="Gestión general y datos operativos." loading="lazy"></button><figcaption><span data-lang-es>Gestión general y datos operativos.</span><span data-lang-en>General management and operational data.</span></figcaption></figure></div><p class="note"><span data-lang-es>Haz clic sobre una imagen para verla completa.</span><span data-lang-en>Click an image to view it full size.</span></p></div></section></main>
+<footer class="footer"><div class="wrap">MAXIMUS Digital · Portfolio Case Study · V23 · 14-09-26 23:51 hs · GMT-3</div></footer>
+<div class="lightbox" id="lightbox"><button class="lightbox-close" id="lightboxClose">×</button><img id="lightboxImg" alt=""></div>
+<script>(function(){const es=document.getElementById('esBtn'),en=document.getElementById('enBtn'),lb=document.getElementById('lightbox'),img=document.getElementById('lightboxImg');function setLang(l){document.body.classList.toggle('lang-en',l==='en');document.documentElement.lang=l;es.classList.toggle('active',l==='es');en.classList.toggle('active',l==='en');localStorage.setItem('maximus_portfolio_lang_v21',l)}setLang(localStorage.getItem('maximus_portfolio_lang_v21')||'es');es.onclick=()=>setLang('es');en.onclick=()=>setLang('en');document.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{img.src=b.dataset.src;lb.classList.add('show')});document.getElementById('lightboxClose').onclick=()=>lb.classList.remove('show');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('show')};document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('show')})})();</script><script>
+(function(){
+  const nav=document.getElementById('caseSmartNav');
+  const btn=document.getElementById('caseMenuBtn');
+  const prev=document.getElementById('casePrev');
+  const next=document.getElementById('caseNext');
+  if(btn&&nav) btn.onclick=()=>nav.classList.toggle('open');
+  document.addEventListener('click',e=>{
+    if(nav && !nav.contains(e.target)) nav.classList.remove('open');
+  });
+
+  const files=['caso-afiliados.html','caso-gestion-integral.html','caso-landings-multisector.html','caso-cupi.html'];
+  const current=location.pathname.split('/').pop()||files[0];
+  let i=files.indexOf(current); if(i<0)i=0;
+  if(prev) prev.onclick=()=>location.href=files[(i-1+files.length)%files.length];
+  if(next) next.onclick=()=>location.href=files[(i+1)%files.length];
+})();
+</script>
+
+<script id="maximus-public-demo-js">
+(function(){
+  const modal=document.getElementById('maxDemoModal'),text=document.getElementById('maxDemoText'),close=document.getElementById('maxDemoClose');
+  const show=(msg)=>{if(text&&msg)text.textContent=msg;modal?.classList.add('show');modal?.setAttribute('aria-hidden','false')};
+  const hide=()=>{modal?.classList.remove('show');modal?.setAttribute('aria-hidden','true')};
+  close?.addEventListener('click',hide);
+  modal?.addEventListener('click',e=>{if(e.target===modal)hide()});
+  const blockedIds=new Set(['naveBtn','gnBtn','gnReportBtn','mpBtn','pyBtn','qBtn']);
+  document.addEventListener('click',function(e){
+    const el=e.target.closest('a,button'); if(!el)return;
+    const href=el.getAttribute('href')||'';
+    if(blockedIds.has(el.id)||href.startsWith('#demo-disabled')){
+      e.preventDefault(); e.stopImmediatePropagation();
+      show('Esta acción está simulada. La versión productiva utiliza integraciones privadas de checkout, formularios, notificaciones y backend que no se publican en esta demo.');
+    }
+  },true);
+  document.addEventListener('submit',function(e){
+    e.preventDefault(); e.stopImmediatePropagation();
+    show('Formulario deshabilitado en la demo pública. No se envían datos.');
+  },true);
+  const fx=document.getElementById('mpFxLive');
+  if(fx)fx.innerHTML='<span data-lang-es>Demo pública: la cotización y el checkout funcionan únicamente en producción.</span><span data-lang-en>Public demo: exchange-rate lookup and checkout run only in production.</span>';
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,6 @@
+MAXIMUS DIGITAL · DEMO PÚBLICA
+V1 · 21/09/2026
+
+Landing Express + Portfolio.
+Pagos, formularios, tracking y backend productivo deshabilitados.
+Sin secretos ni endpoints productivos.
