@@ -1,4 +1,4 @@
-const CACHE='satia-demo-v11';
+const CACHE='satia-demo-v12';
 const FILES=['./','./assets/pan-satia.svg','./assets/icon.svg','./assets/maximus-redondo.png','./assets/garbanzos.webp','./assets/lentejas.webp','./assets/instagram-logo.jpg','./assets/icon-192.png','./assets/icon-512.png','./manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('satia-demo-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
